@@ -42,7 +42,20 @@
     revertBtn.style.display = "none";
   }
 
+  // The worker checks this password on every save. It's asked for once per
+  // browser tab and kept in sessionStorage until the tab closes.
+  const PW_KEY = "cop-edit-password";
+  function getPassword() {
+    let pw = sessionStorage.getItem(PW_KEY);
+    if (!pw) {
+      pw = window.prompt("Edit password:");
+      if (pw) sessionStorage.setItem(PW_KEY, pw);
+    }
+    return pw || "";
+  }
+
   function enable() {
+    if (!getPassword()) return;
     document.body.classList.add("edit-mode");
     toggleBtn.textContent = "Exit edit";
     document.querySelectorAll("[data-field]").forEach(el => {
@@ -96,9 +109,17 @@
     fetch(SAVE_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ field, text, page }),
+      body: JSON.stringify({ field, text, page, password: sessionStorage.getItem(PW_KEY) || "" }),
     })
       .then(r => {
+        if (r.status === 401) {
+          // Wrong password: forget it so the next "Edit mode" click asks again.
+          sessionStorage.removeItem(PW_KEY);
+          pending.set(field, text);
+          disable();
+          window.alert("That edit password didn't work, so this change wasn't saved. Click Edit mode to try again.");
+          throw new Error("wrong password");
+        }
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();
       })

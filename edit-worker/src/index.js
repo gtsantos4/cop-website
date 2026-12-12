@@ -24,7 +24,13 @@ export default {
     try { body = await request.json(); }
     catch { return json({ error: "invalid json" }, 400); }
 
-    const { field, text, page } = body || {};
+    const { field, text, page, password } = body || {};
+    if (!env.EDIT_PASSWORD) {
+      return json({ error: "EDIT_PASSWORD is not configured on the worker" }, 500);
+    }
+    if (!safeEqual(String(password || ""), env.EDIT_PASSWORD)) {
+      return json({ error: "wrong password" }, 401);
+    }
     if (!field || typeof text !== "string" || !page) {
       return json({ error: "missing field/text/page" }, 400);
     }
@@ -50,6 +56,16 @@ export default {
     }
   },
 };
+
+// Compare without returning early, so response time doesn't leak how much
+// of the password matched.
+function safeEqual(a, b) {
+  const enc = new TextEncoder();
+  const x = enc.encode(a), y = enc.encode(b);
+  let diff = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) diff |= (x[i] || 0) ^ (y[i] || 0);
+  return diff === 0;
+}
 
 function cors() {
   return {
@@ -156,7 +172,9 @@ function applyEdit(html, field, text) {
   const re = new RegExp(
     `(<([a-zA-Z][\\w-]*)[^>]*\\bdata-field=["']${escField}["'][^>]*>)([\\s\\S]*?)(<\\/\\2>)`
   );
-  return html.replace(re, `$1${safeText}$4`);
+  // Use a function so "$" in the text (e.g. "$17K") isn't read as a
+  // replacement pattern like $1.
+  return html.replace(re, (_m, open, _tag, _old, close) => open + safeText + close);
 }
 
 function b64decodeUtf8(b64) {

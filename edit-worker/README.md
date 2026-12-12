@@ -5,7 +5,7 @@ Cloudflare Worker that powers inline content editing on the published CoP site.
 ## How it fits
 
 ```
-boss in browser  →  POST /save  →  Cloudflare Worker  →  GitHub Contents API
+staff in browser →  POST /save  →  Cloudflare Worker  →  GitHub Contents API
                                                                 ↓
                                                          commit to source + docs/
                                                                 ↓
@@ -42,24 +42,40 @@ boss in browser  →  POST /save  →  Cloudflare Worker  →  GitHub Contents A
    # paste the github_pat_... token
 
    npx wrangler secret put EDIT_PASSWORD
-   # type whatever password the boss should use
+   # type the password editors will enter when they click "Edit mode"
    ```
 
 5. **Deploy:**
    ```sh
    npx wrangler deploy
    ```
-   Wrangler prints the deployed URL (e.g. `https://cop-edit-worker.gtsantos4.workers.dev`).
-   Drop that URL into `assets/edit.js` (`SAVE_URL` constant), rebuild, push.
+   Wrangler prints the deployed URL. The live one is
+   `https://cop-edit-worker.gracetsantos.workers.dev`, set as `SAVE_URL` in
+   `assets/edit.js`. If the URL ever changes, update `SAVE_URL`, rebuild and
+   copy `assets/edit.js` into `docs/assets/`.
+
+## How saving works
+
+- Clicking "Edit mode" asks for the edit password once per browser tab.
+  Every save sends it, and the worker rejects saves without the right one
+  (401). If `EDIT_PASSWORD` isn't set, every save fails.
+- Each save commits twice to `main`: `edits/<page>.json` (the source of
+  truth, applied at every build) and `docs/<page>.html` (patched so the live
+  page updates right away).
 
 ## Updating
+
+Changes to `src/` only take effect after a redeploy:
 
 ```sh
 npx wrangler deploy
 ```
 
+To change the edit password: `npx wrangler secret put EDIT_PASSWORD`
+(takes effect immediately, no redeploy needed).
+
 ## Adding a new editable page
 
-1. Add the page filename to `ALLOWED_PAGES` in `src/index.js`.
-2. Add `data-field="…"` markers and the editor toolbar in the page itself.
-3. Redeploy: `npx wrangler deploy`.
+Add `editPage: <filename>.html` to the page's frontmatter. The build adds the
+edit toolbar and `data-field` markers automatically, and the worker accepts
+any `*.html` page name. No worker change or redeploy needed.
