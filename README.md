@@ -57,6 +57,8 @@ the build, so editing a source page changes nothing live until you:
 ├── search-index.njk    # builds /search-index.json for site search
 ├── *.html              # source pages (see list below)
 ├── constellation.html  # standalone interactive, iframed on Our Approach
+├── artifacts/          # standalone pages for Substack articles (see below)
+├── scripts/            # publish-artifacts.js (npm run publish-artifacts)
 ├── *-Wireframes.html   # old design references, not part of the site
 ├── docs/               # PUBLISHED SITE: copy of the build, served by Pages
 └── _site/              # build output, gitignored, never edit
@@ -129,6 +131,15 @@ file so saved text still lands on the right element.
 - Colors/fonts: `colors_and_type.css` custom properties (`--color-navy`,
   `--font-display`…). Use `var(--token)` instead of hex codes.
 - Fonts: Inter + Fraunces from Google Fonts (`<link>` in base.njk).
+
+## Substack artifacts
+
+One-off interactive pieces for Substack articles live in
+`artifacts/<slug>/index.html` and are served at `/artifacts/<slug>/`. Start
+from `artifacts/_template/`, preview at http://localhost:8080/artifacts/<slug>/,
+then run `npm run publish-artifacts` to copy them into `docs/artifacts/`.
+Full steps are in CLAUDE.md. The easiest way: ask Claude "Add this artifact
+to the site for my Substack post about X" and attach or paste it.
 
 ## Quirks
 

@@ -5,7 +5,8 @@
   "scripts": {
     "build": "eleventy",
     "start": "eleventy --serve",
-    "clean": "rm -rf _site"
+    "clean": "rm -rf _site",
+    "publish-artifacts": "node scripts/publish-artifacts.js"
   },
   "repository": {
     "type": "git",

@@ -10,6 +10,10 @@ module.exports = function(eleventyConfig) {
   // The constellation is a self-contained interactive — exclude it from
   // template processing in .eleventyignore and pass it through verbatim.
   eleventyConfig.addPassthroughCopy("constellation.html");
+  // Substack artifacts: standalone pages, one folder each, served at
+  // /artifacts/<slug>/. Ignored as templates (.eleventyignore) and copied
+  // verbatim. Folders starting with "_" (the template) aren't published.
+  eleventyConfig.addPassthroughCopy("artifacts/[!_]*/**");
 
   // Watch CSS + search assets so dev server reloads on change.
   eleventyConfig.addWatchTarget("assets/site.css");

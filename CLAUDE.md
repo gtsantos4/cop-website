@@ -68,6 +68,34 @@ the person has approved the preview, so the PR is ready to go live on merge:
   adding or removing elements, check that page's edits file and renumber its
   keys to match the new build.
 
+## Substack artifacts (standalone pages for articles)
+
+`artifacts/<slug>/index.html` holds one-off interactive pieces made for a
+Substack article. Each is served at `<site>/artifacts/<slug>/` (default
+address: https://gtsantos4.github.io/cop-website/artifacts/<slug>/), which
+the article links to (Substack can't run custom HTML/JS, so link from a
+still image or GIF of the piece). To add one:
+
+1. Pull `main` and branch, as above (e.g. `artifact-<slug>`).
+2. Copy `artifacts/_template/` to `artifacts/<slug>/`. Slug is
+   lowercase-with-dashes, short and readable: it's the public URL, so don't
+   rename it after the article is out.
+3. Put the artifact into `index.html` and fill in every `TODO` (title,
+   description, link-preview tags). It must be one self-contained HTML page:
+   if it came from claude.ai as a React/JSX artifact, convert it to plain HTML
+   (React via a CDN `<script>` is fine). Extra files (images, data) go in the
+   same folder with relative paths. Keep the "City of Promise" home link.
+4. Optional but worth it: a 1200x630 `preview.png` screenshot in the folder,
+   so the link shows a picture in Substack and social posts.
+5. Preview: `npm start`, then open http://localhost:8080/artifacts/<slug>/
+   on desktop and phone widths.
+6. `npm run publish-artifacts` copies it into `docs/artifacts/`. Commit both
+   folders and open a PR. It's live a minute or two after Grace merges.
+
+Artifacts aren't Eleventy templates (they're in `.eleventyignore`), so
+`{{ }}` in their code is safe, they get no site header/footer, and they have
+no Edit mode or `edits/` file. Don't add them to the nav or search index.
+
 ## Content facts to keep straight
 
 - Staff appear on three pages: `who-we-are.html` (team grid, linking to
@@ -81,6 +109,7 @@ the person has approved the preview, so the PR is ready to go live on merge:
 ## Don't
 
 - Don't push to or merge into `main`.
-- Don't edit `docs/` by hand except when copying from a build.
+- Don't edit `docs/` by hand except when copying from a build (or
+  `npm run publish-artifacts`).
 - Don't edit `_site/` (it is regenerated).
 - Don't commit `node_modules/` or secrets.
