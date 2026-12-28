@@ -92,8 +92,13 @@ piece). To add one:
    same folder with relative paths. Keep the "City of Promise" home link.
 4. Optional but worth it: a 1200x630 `preview.png` screenshot in the folder,
    so the link shows a picture in Substack and social posts.
-5. Preview: `npm start`, then open http://localhost:8080/artifacts/<slug>/
-   on desktop and phone widths.
+5. **Show the person the preview and wait for their OK.** Start `npm start`
+   and give them the link, http://localhost:8080/artifacts/<slug>/, to open
+   in their browser. Ask them to check it at full width and with the window
+   narrowed to phone width (or on their phone), and to look at text, layout
+   and anything interactive. Fix what they flag and have them look again.
+   Don't go on to step 6 until they say it looks right. (In a cloud session,
+   follow "Previewing changes locally" above.)
 6. `npm run publish-artifacts` copies it into `docs/artifacts/`. Commit both
    folders and open a PR.
 7. The person who made the artifact can merge this PR themselves (on GitHub,
