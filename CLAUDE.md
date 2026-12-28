@@ -5,7 +5,8 @@ Read this before changing anything. README.md has the full tour.
 ## Branches and pull requests (required)
 
 - **Never push to `main`, merge into `main`, or force push.** Grace reviews
-  and merges every change.
+  and merges every change. One exception: a PR that only adds or updates
+  Substack artifacts (see below) can be merged by the person who made it.
 - Start each piece of work from the latest `main` (`git pull origin main`),
   on a new branch with a short descriptive name.
 - When the person is happy with the preview, push the branch and open a pull
@@ -71,15 +72,19 @@ the person has approved the preview, so the PR is ready to go live on merge:
 ## Substack artifacts (standalone pages for articles)
 
 `artifacts/<slug>/index.html` holds one-off interactive pieces made for a
-Substack article. Each is served at `<site>/artifacts/<slug>/` (default
-address: https://gtsantos4.github.io/cop-website/artifacts/<slug>/), which
-the article links to (Substack can't run custom HTML/JS, so link from a
-still image or GIF of the piece). To add one:
+Substack article. Each is served at `https://cityofpromise.org/artifacts/<slug>/`
+(the site's live address once it moves to cityofpromise.org; until then it's
+under the current GitHub Pages address), which the article links to
+(Substack can't run custom HTML/JS, so link from a still image or GIF of the
+piece). To add one:
 
 1. Pull `main` and branch, as above (e.g. `artifact-<slug>`).
-2. Copy `artifacts/_template/` to `artifacts/<slug>/`. Slug is
-   lowercase-with-dashes, short and readable: it's the public URL, so don't
-   rename it after the article is out.
+2. **Ask the person what they want the link ending (`<slug>`) to be**, and
+   use their choice. Only suggest one if they ask. Make it lowercase with
+   dashes instead of spaces (e.g. "Reading Gains 2026" becomes
+   `reading-gains-2026`) and confirm the result with them. It's the public
+   URL, so don't rename it after the article is out, and pick another if the
+   folder already exists. Copy `artifacts/_template/` to `artifacts/<slug>/`.
 3. Put the artifact into `index.html` and fill in every `TODO` (title,
    description, link-preview tags). It must be one self-contained HTML page:
    if it came from claude.ai as a React/JSX artifact, convert it to plain HTML
@@ -90,7 +95,12 @@ still image or GIF of the piece). To add one:
 5. Preview: `npm start`, then open http://localhost:8080/artifacts/<slug>/
    on desktop and phone widths.
 6. `npm run publish-artifacts` copies it into `docs/artifacts/`. Commit both
-   folders and open a PR. It's live a minute or two after Grace merges.
+   folders and open a PR.
+7. The person who made the artifact can merge this PR themselves (on GitHub,
+   or by asking Claude to merge it) once they're happy with the preview. It's
+   live a minute or two later. This only applies when the PR changes nothing
+   outside `artifacts/` and `docs/artifacts/`. If it touches anything else,
+   Grace merges it.
 
 Artifacts aren't Eleventy templates (they're in `.eleventyignore`), so
 `{{ }}` in their code is safe, they get no site header/footer, and they have
@@ -108,7 +118,8 @@ no Edit mode or `edits/` file. Don't add them to the nav or search index.
 
 ## Don't
 
-- Don't push to or merge into `main`.
+- Don't push to or merge into `main` (except merging an artifact-only PR,
+  above).
 - Don't edit `docs/` by hand except when copying from a build (or
   `npm run publish-artifacts`).
 - Don't edit `_site/` (it is regenerated).

@@ -138,6 +138,8 @@ One-off interactive pieces for Substack articles live in
 `artifacts/<slug>/index.html` and are served at `/artifacts/<slug>/`. Start
 from `artifacts/_template/`, preview at http://localhost:8080/artifacts/<slug>/,
 then run `npm run publish-artifacts` to copy them into `docs/artifacts/`.
+Whoever makes the artifact picks the link ending and can merge their own
+artifact-only PR.
 Full steps are in CLAUDE.md. The easiest way: ask Claude "Add this artifact
 to the site for my Substack post about X" and attach or paste it.
 
