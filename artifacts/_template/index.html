@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<!--
+  Starter page for a Substack artifact. Copy this whole folder to
+  artifacts/<slug>/ (lowercase-with-dashes), then replace everything marked
+  TODO. See "Substack artifacts" in README.md.
+-->
+
+<title>TODO Artifact title — City of Promise</title>
+<meta name="description" content="TODO One sentence on what this is.">
+
+<!-- Link preview (Substack, social, texts). Use the page's full live URL. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="TODO Artifact title">
+<meta property="og:description" content="TODO One sentence on what this is.">
+<meta property="og:image" content="TODO https://cityofpromise.org/artifacts/<slug>/preview.png (1200x630)">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* City of Promise colors and fonts, so artifacts feel like the site. */
+  :root{
+    --navy:#07305B;
+    --gold:#D5A33A;
+    --paper:#EEEEEC;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--navy);
+    font-family:"Inter","Helvetica Neue",Arial,system-ui,sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600}
+
+  /* Small "back to City of Promise" link. Keep it on every artifact. */
+  .cop-home{
+    position:fixed;left:16px;bottom:16px;z-index:9999;
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 12px;border-radius:999px;
+    background:var(--white);color:var(--navy);
+    font:500 13px/1 "Inter",system-ui,sans-serif;text-decoration:none;
+    box-shadow:0 2px 10px rgba(7,48,91,.15);
+  }
+  .cop-home img{width:18px;height:18px}
+  .cop-home:hover{color:var(--gold)}
+
+  /* ---- Artifact styles go below ---- */
+  main{max-width:960px;margin:0 auto;padding:48px 20px 96px}
+</style>
+</head>
+<body>
+
+<main>
+  <!-- TODO Paste the artifact here. -->
+  <h1>TODO Artifact title</h1>
+  <p>TODO</p>
+</main>
+
+<a class="cop-home" href="../../index.html">
+  <img src="../../assets/favicon.png" alt="">City of Promise
+</a>
+
+</body>
+</html>
